@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Compute for AI | Research Report 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#0a0e17;--bg2:#111827;--bg3:#1a2236;--accent:#00d4ff;--accent2:#7c3aed;--accent3:#10b981;--accent4:#f59e0b;--accent5:#ef4444;--text:#e2e8f0;--text2:#94a3b8;--card:#1e293b;--border:#2d3748;--grad1:linear-gradient(135deg,#00d4ff,#7c3aed);--grad2:linear-gradient(135deg,#10b981,#00d4ff);--grad3:linear-gradient(135deg,#f59e0b,#ef4444)}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+::selection{background:var(--accent);color:var(--bg)}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--accent2);border-radius:4px}
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(10,14,23,0.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between}
+nav .logo{font-size:1.25rem;font-weight:800;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+nav .nav-links{display:flex;gap:0.25rem;overflow-x:auto;max-width:70vw;scrollbar-width:none}
+nav .nav-links::-webkit-scrollbar{display:none}
+nav .nav-links a{color:var(--text2);text-decoration:none;font-size:0.8rem;padding:0.4rem 0.75rem;border-radius:6px;white-space:nowrap;transition:all .2s}
+nav .nav-links a:hover,nav .nav-links a.active{color:var(--accent);background:rgba(0,212,255,0.1)}
+.hamburger{display:none;background:none;border:none;color:var(--text);font-size:1.5rem;cursor:pointer}
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle at 30% 40%,rgba(0,212,255,0.08),transparent 50%),radial-gradient(circle at 70% 60%,rgba(124,58,237,0.08),transparent 50%);animation:heroPulse 8s ease-in-out infinite alternate}
+@keyframes heroPulse{0%{transform:scale(1) rotate(0deg)}100%{transform:scale(1.05) rotate(3deg)}}
+.hero h1{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.15;margin-bottom:1.5rem;max-width:900px}
+.hero h1 span{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .subtitle{font-size:1.15rem;color:var(--text2);max-width:700px;margin-bottom:2rem}
+.hero .meta{display:flex;gap:2rem;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem}
+.hero .meta span{display:flex;align-items:center;gap:0.5rem;color:var(--text2);font-size:0.9rem}
+.hero .meta span::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.hero .cta{display:inline-flex;align-items:center;gap:0.5rem;padding:0.9rem 2rem;background:var(--grad1);color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.hero .cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,212,255,0.3)}
+section{padding:5rem 2rem;max-width:1200px;margin:0 auto}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;margin-bottom:0.5rem}
+.section-title span{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.section-sub{color:var(--text2);font-size:1.05rem;margin-bottom:3rem;max-width:700px}
+.card-grid{display:grid;gap:1.5rem}
+.card-grid.cols-2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.card-grid.cols-3{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.75rem;transition:transform .2s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card h3{font-size:1.15rem;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem}
+.card h3 .icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.card p,.card li{color:var(--text2);font-size:0.92rem;line-height:1.65}
+.card ul{list-style:none;margin-top:0.5rem}
+.card ul li{padding:0.3rem 0;padding-left:1.2rem;position:relative}
+.card ul li::before{content:'▸';position:absolute;left:0;color:var(--accent)}
+.chart-container{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:2rem;margin:2rem 0}
+.chart-container h3{font-size:1.1rem;margin-bottom:1rem;color:var(--text)}
+.chart-wrapper{position:relative;height:350px;width:100%}
+.chart-wrapper.tall{height:450px}
+.flow-box{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:2rem;margin:2rem 0;font-family:'Cascadia Code','Fira Code',monospace;font-size:0.85rem;line-height:1.8;overflow-x:auto;white-space:pre;color:var(--text2)}
+.flow-box .highlight{color:var(--accent);font-weight:700}
+.flow-box .highlight2{color:var(--accent2);font-weight:700}
+.flow-box .highlight3{color:var(--accent3);font-weight:700}
+table{width:100%;border-collapse:collapse;margin:1.5rem 0;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+th{background:var(--bg3);color:var(--accent);font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.5px;padding:1rem 1.25rem;text-align:left}
+td{padding:0.85rem 1.25rem;border-top:1px solid var(--border);font-size:0.9rem;color:var(--text2)}
+tr:hover td{background:rgba(0,212,255,0.03)}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin:2rem 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.5rem;text-align:center}
+.stat .num{font-size:2rem;font-weight:800;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat .label{color:var(--text2);font-size:0.8rem;margin-top:0.25rem}
+.timeline{position:relative;padding-left:2rem;margin:2rem 0}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--accent3))}
+.timeline-item{position:relative;margin-bottom:2rem;padding-left:1.5rem}
+.timeline-item::before{content:'';position:absolute;left:-2rem;top:0.5rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 3px rgba(0,212,255,0.3)}
+.timeline-item:nth-child(2)::before{background:var(--accent2);box-shadow:0 0 0 3px rgba(124,58,237,0.3)}
+.timeline-item:nth-child(3)::before{background:var(--accent3);box-shadow:0 0 0 3px rgba(16,185,129,0.3)}
+.timeline-item h4{font-size:1rem;margin-bottom:0.25rem}
+.timeline-item p{color:var(--text2);font-size:0.9rem}
+.badge{display:inline-block;padding:0.25rem 0.75rem;border-radius:20px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.5px}
+.badge.green{background:rgba(16,185,129,0.15);color:#10b981}
+.badge.blue{background:rgba(0,212,255,0.15);color:#00d4ff}
+.badge.purple{background:rgba(124,58,237,0.15);color:#7c3aed}
+.badge.yellow{background:rgba(245,158,11,0.15);color:#f59e0b}
+.badge.red{background:rgba(239,68,68,0.15);color:#ef4444}
+.divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:3rem 0}
+.formula-box{background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:1.5rem 2rem;margin:1.5rem 0;text-align:center;font-size:1.1rem;font-family:'Cascadia Code','Fira Code',monospace;color:var(--accent);letter-spacing:0.5px}
+.bar-chart-h{margin:1rem 0}
+.bar-row{display:flex;align-items:center;margin:0.6rem 0;gap:1rem}
+.bar-label{min-width:220px;font-size:0.85rem;color:var(--text2);text-align:right}
+.bar-track{flex:1;height:28px;background:var(--bg3);border-radius:6px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:6px;display:flex;align-items:center;padding:0 0.75rem;font-size:0.75rem;font-weight:700;color:#fff;transition:width 1s ease}
+.bar-fill.grad1{background:var(--grad1)}
+.bar-fill.grad2{background:var(--grad2)}
+.bar-fill.grad3{background:var(--grad3)}
+.bar-fill.solid{background:var(--accent)}
+.info-box{background:rgba(0,212,255,0.05);border-left:3px solid var(--accent);border-radius:0 12px 12px 0;padding:1.25rem 1.5rem;margin:1.5rem 0;font-size:0.92rem;color:var(--text2)}
+.info-box strong{color:var(--accent)}
+footer{text-align:center;padding:3rem 2rem;border-top:1px solid var(--border);color:var(--text2);font-size:0.85rem}
+footer a{color:var(--accent);text-decoration:none}
+.toc-mobile{display:none;position:fixed;bottom:1rem;right:1rem;z-index:999;background:var(--accent2);color:#fff;border:none;border-radius:50%;width:56px;height:56px;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 20px rgba(124,58,237,0.4)}
+@media(max-width:768px){
+  nav .nav-links{display:none}
+  nav .nav-links.open{display:flex;flex-direction:column;position:absolute;top:64px;left:0;right:0;background:var(--bg2);padding:1rem;border-bottom:1px solid var(--border)}
+  .hamburger{display:block}
+  .card-grid.cols-2,.card-grid.cols-3{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  .bar-label{min-width:120px;font-size:0.75rem}
+  .toc-mobile{display:block}
+  table{font-size:0.8rem}
+  th,td{padding:0.6rem 0.8rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Future Compute</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#conclusion">Conclusion</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#silicon">Silicon</a>
+    <a href="#racks">Racks</a>
+    <a href="#power">Power</a>
+    <a href="#chiplets">Chiplets</a>
+    <a href="#hbm">HBM</a>
+    <a href="#wafer">Wafer</a>
+    <a href="#photonic">Photonics</a>
+    <a href="#neuromorphic">Neuro</a>
+    <a href="#materials">Materials</a>
+    <a href="#bio">Bio</a>
+    <a href="#quantum">Quantum</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#estimates">Estimates</a>
+    <a href="#rankings">Rankings</a>
+    <a href="#synthesis">Synthesis</a>
+  </div>
+  <button class="hamburger" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+</nav>
+
+<button class="toc-mobile" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <h1><span>Future Compute for AI</span><br>Chip Architectures, Materials, Photonics, Neuromorphic Compute, and Power Constraints</h1>
+  <p class="subtitle">A research-backed map of how future compute may scale enough to automate most non-biological human work, and what must happen to solve power/resource constraints.</p>
+  <div class="meta">
+    <span>Date: June 12, 2026</span>
+    <span>Facts first; projections clearly labeled</span>
+  </div>
+  <a href="#conclusion" class="cta">Explore the Report ↓</a>
+</section>
+
+<!-- 0) ONE-PAGE CONCLUSION -->
+<section id="conclusion">
+  <h2 class="section-title">One-Page <span>Conclusion</span></h2>
+  <p class="section-sub">The core trend, the hard bottleneck, and the most likely future path.</p>
+
+  <h3 style="margin-bottom:1rem;font-size:1.2rem">The Core Trend</h3>
+  <div class="flow-box"><span class="highlight">Old scaling:</span>      smaller transistor → faster chip
+<span class="highlight2">Current scaling:</span>  chiplets + HBM + advanced packaging + liquid cooling → faster rack
+<span class="highlight3">Next scaling:</span>     optical I/O + 3D memory/logic + specialized inference + in-memory/neuromorphic → lower joules/task
+<span class="highlight">Long-term:</span>        photonic compute, analog memory compute, 2D/CNT transistors, biological/neural substrates, reversible/superconducting/quantum niches</div>
+
+  <h3 style="margin:2rem 0 1rem;font-size:1.2rem">The Hard Bottleneck</h3>
+  <div class="formula-box">Compute = FLOPS × memory bandwidth × interconnect × power delivery × cooling × software utilization × supply chain</div>
+  <div class="info-box"><strong>Key insight:</strong> Most AI energy is not spent on arithmetic alone. It is spent moving data: weights, activations, KV-cache, gradients, and inter-GPU messages.</div>
+
+  <h3 style="margin:2rem 0 1rem;font-size:1.2rem">Most Likely Future Path</h3>
+  <table>
+    <thead><tr><th>Time</th><th>Most Realistic Compute Jump</th><th>Main Limiter</th></tr></thead>
+    <tbody>
+      <tr><td><strong>2026–2030</strong></td><td>Bigger GPU racks, HBM4/HBM4e, backside power, chiplets, liquid cooling, optical I/O</td><td>Power density, HBM, CoWoS/advanced packaging, grid interconnects</td></tr>
+      <tr><td><strong>2030–2035</strong></td><td>3D logic-memory stacks, co-packaged optics, specialized inference chips, analog/in-memory compute</td><td>Yield, thermal density, software stack, precision/accuracy</td></tr>
+      <tr><td><strong>2035+</strong></td><td>2D/CNT transistors, mature photonic/analog accelerators, neuromorphic systems, biological/niches</td><td>Manufacturing scale, programmability, reliability, ethics, memory</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin:2rem 0 1rem;font-size:1.2rem">Bottom Line</h3>
+  <p style="color:var(--text2);max-width:800px">It is <strong style="color:var(--accent)">physically possible</strong> to build far more AI compute than today, but it requires simultaneous progress in:</p>
+  <div class="card-grid cols-3" style="margin-top:1.5rem">
+    <div class="card"><h3>⚡ Energy Supply</h3><p>Gigawatt-scale AI campuses</p></div>
+    <div class="card"><h3>🔋 Power Density</h3><p>100 kW → 600 kW → possibly 1 MW racks</p></div>
+    <div class="card"><h3>💾 Memory</h3><p>HBM capacity/bandwidth and cheaper memory movement</p></div>
+    <div class="card"><h3>🔗 Interconnect</h3><p>Photonics replacing copper for high-bandwidth scale-out</p></div>
+    <div class="card"><h3>🧠 Architecture</h3><p>Less von-Neumann data movement; more compute-near-memory</p></div>
+    <div class="card"><h3>🤖 Robotics</h3><p>Actuators, batteries, sensors, factories, and safety must scale too</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 1) VISUAL ROADMAP -->
+<section id="roadmap">
+  <h2 class="section-title">Visual <span>Roadmap</span> of Future Compute Paths</h2>
+  <p class="section-sub">The complete stack from transistor scaling to post-von-Neumann approaches.</p>
+  <div class="flow-box"><span class="highlight">┌────────────────────────────────────────────────────────┐
+│  1. CMOS scaling continues, but slower                    │
+│  GAA nanosheets → backside power → CFET → 2D FETs         │
+└────────────────────────────────────────────────────────┘</span>
+                              │
+                              ▼
+┌─────────────────┐   ┌───────────────────┐   ┌────────────────────┐
+│ <span class="highlight2">Advanced package</span>│   │ <span class="highlight3">Memory revolution</span> │ + │ <span class="highlight">Optical interconnect</span>│
+│ chiplets, 2.5D, │ + │ HBM4, 3D DRAM,    │   │ co-packaged optics, │
+│ 3D, hybrid bond │   │ SRAM/DRAM near AI │   │ silicon photonics   │
+└─────────────────┘   └───────────────────┘   └────────────────────┘
+                              │
+                              ▼
+       ┌────────────────────────────────────────────────────┐
+       │ <span class="highlight2">Specialized compute for AI</span>                           │
+       │ GPUs, TPUs, LPUs, wafer-scale, ASICs, low precision │
+       └────────────────────────────────────────────────────┘
+                              │
+                              ▼
+       ┌────────────────────────────────────────────────────┐
+       │ <span class="highlight3">Post-von-Neumann approaches</span>                         │
+       │ In-memory compute, analog MAC, neuromorphic spikes, │
+       │ photonic matrix multiply, biological organoids      │
+       └────────────────────────────────────────────────────┘</div>
+
+  <div class="chart-container">
+    <h3>Compute Evolution Timeline</h3>
+    <div class="chart-wrapper tall"><canvas id="timelineChart"></canvas></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 2) SILICON -->
+<section id="silicon">
+  <h2 class="section-title">What Is Happening to <span>Conventional Silicon</span></h2>
+  <p class="section-sub">Transistor architecture evolution and foundry roadmaps.</p>
+
+  <h3 style="margin-bottom:1rem">Transistor Architecture Trend</h3>
+  <div class="flow-box"><span class="highlight">Planar MOSFET → FinFET → Gate-all-around nanosheet → CFET → 2D channel FET</span></div>
+
+  <table>
+    <thead><tr><th>Generation</th><th>What Changes</th><th>Why It Matters for AI</th></tr></thead>
+    <tbody>
+      <tr><td><strong>FinFET</strong></td><td>3D fin channel</td><td>Better gate control than planar transistors. Mature in current leading nodes.</td></tr>
+      <tr><td><strong>GAA / Nanosheet</strong></td><td>Gate surrounds stacked nanosheets</td><td>Better electrostatics and density at 2 nm-class nodes.</td></tr>
+      <tr><td><strong>Backside Power</strong></td><td>Power wires move behind transistor layer</td><td>Frees front-side routing, reduces voltage droop, improves utilization and power.</td></tr>
+      <tr><td><strong>CFET</strong></td><td>Stacks nFET and pFET vertically</td><td>More density after nanosheets, but manufacturing complexity rises.</td></tr>
+      <tr><td><strong>2D / CNT FET</strong></td><td>Atomically thin or carbon nanotube channels</td><td>Potential path beyond silicon channel thickness limits. Still not mass-produced.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-container">
+    <h3>Foundry Roadmap: Key Improvements</h3>
+    <div class="chart-wrapper"><canvas id="foundryChart"></canvas></div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="num">5–10%</div><div class="label">Intel 18A cell utilization gain (PowerVia)</div></div>
+    <div class="stat"><div class="num">15%</div><div class="label">Intel 18A perf/watt vs Intel 3</div></div>
+    <div class="stat"><div class="num">8–10%</div><div class="label">TSMC A16 speed improvement</div></div>
+    <div class="stat"><div class="num">25–30%</div><div class="label">TSMC A14 power reduction vs N2</div></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 3) GPU/RACK SCALING -->
+<section id="racks">
+  <h2 class="section-title">The Rack <span>Becomes the Computer</span></h2>
+  <p class="section-sub">GPU/rack compute projection from NVIDIA-style scaling trends.</p>
+
+  <table>
+    <thead><tr><th>System Class</th><th>Performance / Power</th><th>Interpretation</th></tr></thead>
+    <tbody>
+      <tr><td><strong>GB200 NVL72</strong></td><td>132 kW rack (115 kW liquid + 17 kW air)</td><td>AI racks are already city-infrastructure machines.</td></tr>
+      <tr><td><strong>Rubin NVL144</strong></td><td>3.6 EFLOPS FP4, 1.2 EFLOPS FP8 (2H 2026)</td><td>Compute density rises faster than standard DC infrastructure.</td></tr>
+      <tr><td><strong>Rubin Ultra NVL576</strong></td><td>15 EFLOPS FP4, 5 EFLOPS FP8, 600 kW/rack (2H 2027)</td><td>Next constraint is power delivery and cooling.</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin:2rem 0 1rem">Rack Power Density Growth</h3>
+  <div class="chart-container">
+    <div class="chart-wrapper"><canvas id="rackPowerChart"></canvas></div>
+  </div>
+
+  <div class="chart-container">
+    <h3>Performance Scaling (EFLOPS FP4)</h3>
+    <div class="chart-wrapper"><canvas id="perfChart"></canvas></div>
+  </div>
+
+  <div class="info-box"><strong>Implication:</strong> If compute continues scaling this way, future AI campuses must be planned like power plants plus cooling plants plus fiber-optic factories.</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 4) POWER -->
+<section id="power">
+  <h2 class="section-title">Why <span>Power</span> Is the Main Wall</h2>
+  <p class="section-sub">Data movement dominates energy consumption in AI systems.</p>
+
+  <h3 style="margin-bottom:1rem">Arithmetic vs Memory Energy</h3>
+  <div class="chart-container">
+    <div class="chart-wrapper"><canvas id="energyChart"></canvas></div>
+  </div>
+
+  <div class="info-box"><strong>Key fact:</strong> DRAM access (~640 pJ) is about <strong>173×</strong> more energy than a multiply-accumulate operation (~3.7 pJ).</div>
+
+  <h3 style="margin:2rem 0 1rem">AI Inference Energy Breakdown</h3>
+  <div class="chart-container">
+    <div class="chart-wrapper"><canvas id="inferenceEnergyChart"></canvas></div>
+  </div>
+
+  <div class="formula-box" style="font-size:0.95rem">
+    Joules/token = math energy + memory energy + interconnect energy + cooling overhead<br>
+    Joules/image = denoising steps × resolution × memory movement<br>
+    Joules/agent-task = model calls × tool calls × retries × context length
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5.1) CHIPLETS -->
+<section id="chiplets">
+  <h2 class="section-title">Chiplets & <span>Advanced Packaging</span></h2>
+  <p class="section-sub">Why monolithic dies are giving way to multi-die packages.</p>
+
+  <div class="flow-box"><span class="highlight">GPU die + HBM stacks + I/O die + CPU die + optical I/O die + SRAM/cache die</span></div>
+
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h3>Why It Matters</h3>
+      <ul>
+        <li>Better yield than one huge die</li>
+        <li>Mix different process nodes: logic at 2nm, I/O at mature nodes</li>
+        <li>Enables massive HBM bandwidth and scale-up interconnect</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Bottleneck Reality</h3>
+      <p>In 2025, largest AI chip designers consumed over <strong style="color:var(--accent)">90%</strong> of global CoWoS advanced packaging capacity and HBM supply by value, while using only about <strong style="color:var(--accent2)">12%</strong> of advanced logic die production.</p>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h3>AI Chip Supply Bottleneck (2025)</h3>
+    <div class="chart-wrapper"><canvas id="bottleneckChart"></canvas></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5.2) HBM -->
+<section id="hbm">
+  <h2 class="section-title">HBM & <span>Memory-Centric AI</span></h2>
+  <p class="section-sub">Why memory matters more than raw FLOPS for AI inference.</p>
+
+  <div class="flow-box"><span class="highlight">HBM3 → HBM3e → HBM4 → HBM4e → 3D memory + logic-on-memory</span></div>
+
+  <table>
+    <thead><tr><th>Memory Direction</th><th>Expected Benefit</th><th>Main Risk</th></tr></thead>
+    <tbody>
+      <tr><td><strong>HBM4/HBM4e</strong></td><td>More bandwidth and capacity per accelerator</td><td>Supply, cost, packaging yield</td></tr>
+      <tr><td><strong>More On-chip SRAM</strong></td><td>Lower energy than off-chip HBM/DRAM</td><td>Area cost; SRAM is expensive and low density</td></tr>
+      <tr><td><strong>3D-Stacked SRAM/DRAM</strong></td><td>Shorter wires, higher bandwidth</td><td>Thermal density and yield</td></tr>
+      <tr><td><strong>Compute-near-memory</strong></td><td>Reduces data shuffling</td><td>Hard programming model</td></tr>
+      <tr><td><strong>Analog In-memory Compute</strong></td><td>Very high TOPS/W for matrix ops</td><td>Noise, precision, ADC/DAC overhead, training difficulty</td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-container">
+    <h3>HBM Evolution: Bandwidth & Capacity Trends</h3>
+    <div class="chart-wrapper"><canvas id="hbmChart"></canvas></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5.3) WAFER SCALE -->
+<section id="wafer">
+  <h2 class="section-title"><span>Wafer-Scale</span> Compute</h2>
+  <p class="section-sub">Cerebras WSE-3 / CS-3: keeping huge compute on one wafer.</p>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="num">4T</div><div class="label">Transistors</div></div>
+    <div class="stat"><div class="num">900K</div><div class="label">AI Cores</div></div>
+    <div class="stat"><div class="num">125 PFLOPS</div><div class="label">Peak AI Perf</div></div>
+    <div class="stat"><div class="num">44 GB</div><div class="label">On-chip SRAM</div></div>
+    <div class="stat"><div class="num">21 PB/s</div><div class="label">On-chip BW</div></div>
+    <div class="stat"><div class="num">1.2 PB</div><div class="label">External Memory</div></div>
+  </div>
+
+  <div class="chart-container">
+    <h3>WSE-3 vs Traditional GPU Cluster</h3>
+    <div class="chart-wrapper"><canvas id="waferChart"></canvas></div>
+  </div>
+
+  <div class="info-box"><strong>Key advantage:</strong> Wafer-scale attacks the interconnect problem by keeping huge compute on one wafer, minimizing off-chip communication. Limitation: not a universal replacement for GPUs — programming, workload mapping, fault tolerance, and economics differ.</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5.5 & 5.6) PHOTONICS -->
+<section id="photonic">
+  <h2 class="section-title"><span>Photonic</span> Interconnect & Compute</h2>
+  <p class="section-sub">From copper to light: the optical revolution in data movement and compute.</p>
+
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h3>🔌 Photonic Interconnect</h3>
+      <p>First high-value use: <strong style="color:var(--accent)">moving data between chips</strong>.</p>
+      <ul>
+        <li>Copper faces severe attenuation/bandwidth limits</li>
+        <li>Optical I/O reduces energy per bit</li>
+        <li>Improves reach and bandwidth for AI clusters</li>
+        <li>Co-packaged optics → optical chip-to-chip fabric</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>💡 Photonic Compute</h3>
+      <p>2025 Nature/Lightmatter demo: <strong style="color:var(--accent3)">65.5 TOPS</strong> 16-bit ops at <strong style="color:var(--accent)">~80W</strong>.</p>
+      <ul>
+        <li>Matrix-vector multiplication maps naturally to optics</li>
+        <li>Light intensity/phase × weights → interference → matmul</li>
+        <li>Still needs electronic control and memory</li>
+        <li>Practical dense memory system is unsolved</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h3>Photonic Compute Efficiency</h3>
+    <div class="chart-wrapper"><canvas id="photonicChart"></canvas></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5.7) ANALOG IN-MEMORY -->
+<section id="analog">
+  <h2 class="section-title">Analog & <span>In-Memory Compute</span></h2>
+  <p class="section-sub">Moving multiplication into memory cells for extreme efficiency.</p>
+
+  <div class="flow-box"><span class="highlight">Input voltage × stored conductance = current
+Column current sum = matrix-vector product</span></div>
+
+  <table>
+    <thead><tr><th>Research Direction</th><th>Public Metrics</th><th>Meaning</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Memristor / near-memory BNN</strong></td><td>2.9 TOPS/W measured, projected 22.5 TOPS/W, projected 397 TOPS/W in 28nm FD-SOI</td><td>Extremely promising for edge inference</td></tr>
+      <tr><td><strong>Mixed memristor + SRAM CIM</strong></td><td>40.91 TFLOPS/W (ResNet-20), 28.63 TFLOPS/W (MobileNet-v2), &lt;0.45% accuracy loss</td><td>Mixed-precision CIM works for selected edge AI</td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-container">
+    <h3>In-Memory Compute Efficiency</h3>
+    <div class="chart-wrapper"><canvas id="analogChart"></canvas></div>
+  </div>
+
+  <h3 style="margin:2rem 0 1rem">Main Blockers</h3>
+  <div class="card-grid cols-3">
+    <div class="card"><h3>⚠️ Device Variability</h3><p>Analog noise and drift affect precision</p></div>
+    <div class="card"><h3>⚠️ ADC/DAC Overhead</h3><p>Conversion energy can negate gains</p></div>
+    <div class="card"><h3>⚠️ Software Stack</h3><p>Training compatibility and tooling immaturity</p></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5.8 & 5.9) NEUROMORPHIC -->
+<section id="neuromorphic">
+  <h2 class="section-title"><span>Neuromorphic</span> & Brain-Inspired Compute</h2>
+  <p class="section-sub">From Intel Hala Point to IBM NorthPole: copying brain principles.</p>
+
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h3>🧠 Intel Hala Point (Neuromorphic)</h3>
+      <div class="stat-grid" style="margin:1rem 0">
+        <div class="stat"><div class="num">1.15B</div><div class="label">Neurons</div></div>
+        <div class="stat"><div class="num">128B</div><div class="label">Synapses</div></div>
+        <div class="stat"><div class="num">2,600W</div><div class="label">Max Power</div></div>
+        <div class="stat"><div class="num">20 POps</div><div class="label">Claimed Ops</div></div>
+      </div>
+      <p><strong style="color:var(--accent)">Good at:</strong> event streams, robotics sensors, continual learning, spiking neural networks, low-power edge autonomy.</p>
+    </div>
+    <div class="card">
+      <h3>🔵 IBM NorthPole (Brain-Inspired)</h3>
+      <div class="stat-grid" style="margin:1rem 0">
+        <div class="stat"><div class="num">12nm</div><div class="label">Process</div></div>
+        <div class="stat"><div class="num">22B</div><div class="label">Transistors</div></div>
+        <div class="stat"><div class="num">25×</div><div class="label">Efficiency vs GPU</div></div>
+        <div class="stat"><div class="num">&lt;1ms</div><div class="label">Token Latency (3B)</div></div>
+      </div>
+      <p><strong style="color:var(--accent3)">Key lesson:</strong> co-locate memory + compute → reduce data movement → reduce energy + latency.</p>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h3>Neuromorphic vs Traditional Compute Efficiency</h3>
+    <div class="chart-wrapper"><canvas id="neuroChart"></canvas></div>
+  </div>
+
+  <div class="info-box"><strong>Reality check:</strong> Neuromorphic hardware can be orders of magnitude more efficient for sparse/event-driven workloads, but today's mainstream AI software stack is dense tensor math, not spiking dynamics.</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5.10) MATERIALS -->
+<section id="materials">
+  <h2 class="section-title">New <span>Materials</span>: 2D Semiconductors & Carbon Nanotubes</h2>
+  <p class="section-sub">Beyond silicon: MoS₂, WS₂, graphene, and CNT FETs.</p>
+
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h3>🔬 2D Materials</h3>
+      <ul>
+        <li>MoS₂, WS₂, WSe₂, h-BN, graphene structures</li>
+        <li>Imec: functional stacked nanosheet FETs with monolayer MoS₂ on 300mm wafers</li>
+        <li>On-current ~451 µA/µm, on/off ratio >10⁹</li>
+        <li>Attractive because silicon loses mobility when made extremely thin</li>
+      </ul>
+      <div style="margin-top:1rem">
+        <span class="badge blue">Wafer uniformity</span>
+        <span class="badge purple">Contact resistance</span>
+        <span class="badge yellow">Defect control</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>🧪 Carbon Nanotube FETs</h3>
+      <ul>
+        <li>MIT: 16-bit RISC-V with 14,000+ CNTFETs</li>
+        <li>Lower voltage, higher mobility</li>
+        <li>3D integration at low temperature</li>
+        <li>Better energy-delay than silicon in some designs</li>
+      </ul>
+      <div style="margin-top:1rem">
+        <span class="badge red">Defect control</span>
+        <span class="badge yellow">Manufacturing scale</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h3>Material Properties Comparison</h3>
+    <div class="chart-wrapper"><canvas id="materialChart"></canvas></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5.11) BIOLOGICAL -->
+<section id="bio">
+  <h2 class="section-title"><span>Biological</span> / Organoid Compute</h2>
+  <p class="section-sub">Cultured neurons on electrode arrays: the ultimate energy-efficient compute?</p>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="num">$35K</div><div class="label">Device Price (CL1)</div></div>
+    <div class="stat"><div class="num">~6 mo</div><div class="label">Neuron Lifespan</div></div>
+    <div class="stat"><div class="num">~20W</div><div class="label">Unit Power</div></div>
+    <div class="stat"><div class="num">850–1kW</div><div class="label">Rack Power</div></div>
+  </div>
+
+  <div class="card-grid cols-2" style="margin-top:2rem">
+    <div class="card">
+      <h3>✅ Why It Matters</h3>
+      <p>Biological neurons learn with extreme energy efficiency and adaptiveness. The human brain runs on ~20W using sparse, event-driven computation with memory and compute co-located.</p>
+    </div>
+    <div class="card">
+      <h3>❌ Why Not Near-Term</h3>
+      <ul>
+        <li>Ethical constraints</li>
+        <li>Reproducibility and control difficulty</li>
+        <li>Slow biological timescales</li>
+        <li>Limited scale and maintenance</li>
+        <li>Low precision, hard digital integration</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box"><strong>Most likely use:</strong> Neuroscience, drug testing, adaptive control research — not replacing GPU datacenters soon.</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 5.12) QUANTUM -->
+<section id="quantum">
+  <h2 class="section-title"><span>Quantum</span> Computing</h2>
+  <p class="section-sub">What quantum may help with — and what it doesn't solve for AI.</p>
+
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h3>🔮 What Quantum May Help With</h3>
+      <ul>
+        <li>Quantum chemistry</li>
+        <li>Materials simulation</li>
+        <li>Optimization niches</li>
+        <li>Cryptanalysis (if fault-tolerant systems scale)</li>
+        <li>Hybrid quantum-classical scientific workloads</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>🚫 What It Does NOT Solve</h3>
+      <ul>
+        <li>Does not offer practical path to training/serving LLMs at scale</li>
+        <li>Qubit count limitations</li>
+        <li>Error correction overhead</li>
+        <li>Coherence and I/O bottlenecks</li>
+        <li>Probabilistic output, algorithmic mismatch</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <h3>Quantum vs Classical: Use Case Fit for AI</h3>
+    <div class="chart-wrapper"><canvas id="quantumChart"></canvas></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 6) POWER SOLUTIONS -->
+<section id="solutions">
+  <h2 class="section-title">Power-Consumption <span>Solution Map</span></h2>
+  <p class="section-sub">Six major strategies to reduce joules/task across the stack.</p>
+
+  <div class="chart-container">
+    <h3>Solution Impact Distribution</h3>
+    <div class="chart-wrapper tall"><canvas id="solutionChart"></canvas></div>
+  </div>
+
+  <div class="card-grid cols-2">
+    <div class="card">
+      <h3>1️⃣ Reduce Math Energy</h3>
+      <ul>
+        <li>Smaller nodes / GAA / backside power</li>
+        <li>Lower precision FP8/FP4/INT4</li>
+        <li>Sparsity / MoE / pruning</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>2️⃣ Reduce Memory Energy</h3>
+      <ul>
+        <li>More SRAM / HBM / 3D memory</li>
+        <li>Compute-near-memory</li>
+        <li>In-memory compute</li>
+        <li>KV-cache compression</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>3️⃣ Reduce Interconnect Energy</h3>
+      <ul>
+        <li>NVLink / scale-up fabrics</li>
+        <li>Co-packaged optics</li>
+        <li>Silicon photonics</li>
+        <li>Better topology and scheduling</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>4️⃣ Reduce Cooling Overhead</h3>
+      <ul>
+        <li>Direct liquid cooling</li>
+        <li>Immersion cooling</li>
+        <li>Warm-water cooling</li>
+        <li>Waste-heat reuse where possible</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>5️⃣ Reduce Wasted Computation</h3>
+      <ul>
+        <li>Smaller specialist models</li>
+        <li>Routing / mixture-of-experts</li>
+        <li>Speculative decoding</li>
+        <li>Caching, distillation</li>
+        <li>Agent planning to avoid retries</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>6️⃣ Increase Clean Energy Supply</h3>
+      <ul>
+        <li>Grid upgrades</li>
+        <li>Renewables + storage</li>
+        <li>Gas/nuclear/hydro/geothermal</li>
+        <li>Siting datacenters near power</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 7) ESTIMATES -->
+<section id="estimates">
+  <h2 class="section-title">Future AI Compute vs <span>"Replace All Work"</span> Estimate</h2>
+  <p class="section-sub">Approximate scale model: how much compute to match global human labor?</p>
+
+  <div class="stat-grid">
+    <div class="stat"><div class="num">3.64B</div><div class="label">Global Workers (2024)</div></div>
+    <div class="stat"><div class="num">10¹³–10¹⁷</div><div class="label">Brain FLOP-Equiv Range</div></div>
+    <div class="stat"><div class="num">~20W</div><div class="label">Brain Power</div></div>
+  </div>
+
+  <h3 style="margin:2rem 0 1rem">Scale Comparison: Brain-Equivalent Compute Needed</h3>
+  <table>
+    <thead><tr><th>Brain-Equiv Target</th><th>Total ops/s for 3.6B Workers</th><th>15 EFLOP Racks Needed</th><th>IT Power at 600kW/rack</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Low: 10¹³ ops/s</strong></td><td>3.6 × 10²²</td><td>~2,400 racks</td><td>~1.4 GW</td></tr>
+      <tr><td><strong>Mid: 10¹⁵ ops/s</strong></td><td>3.6 × 10²⁴</td><td>~240,000 racks</td><td>~144 GW</td></tr>
+      <tr><td><strong>High: 10¹⁷ ops/s</strong></td><td>3.6 × 10²⁶</td><td>~24 million racks</td><td>~14,400 GW</td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-container">
+    <h3>Power Requirements: Brain-Equivalent Scenario</h3>
+    <div class="chart-wrapper"><canvas id="estimateChart"></canvas></div>
+  </div>
+
+  <div class="info-box"><strong>Reality check:</strong> IEA projects ~945 TWh/year by 2030 (~108 GW average). The mid brain-equivalent naive workforce model (~144 GW) is on the same order, but only if future racks are as efficient as assumed — which they are not necessarily.</div>
+
+  <div class="card-grid cols-2" style="margin-top:2rem">
+    <div class="card">
+      <h3>📉 Why This Overestimates</h3>
+      <ul>
+        <li>Many jobs don't need full brain compute continuously</li>
+        <li>AI models can be copied once trained</li>
+        <li>One AI system serves many users</li>
+        <li>Specialist models are much cheaper</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>📈 Why This Underestimates</h3>
+      <ul>
+        <li>Physical labor needs robots, sensors, batteries</li>
+        <li>Training, retries, planning add compute</li>
+        <li>Human dexterity not solved by FLOPS alone</li>
+        <li>Global work runs 24/7 with reliability</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 9) RANKINGS -->
+<section id="rankings">
+  <h2 class="section-title">Most Important <span>Technology Bets</span> Ranked</h2>
+  <p class="section-sub">High probability, medium probability, and long-term uncertain bets.</p>
+
+  <h3 style="margin-bottom:1rem"><span class="badge green">High Probability / High Impact by 2030</span></h3>
+  <table>
+    <thead><tr><th>#</th><th>Technology</th><th>Why High Impact</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><strong>HBM4/HBM4e + Advanced Packaging</strong></td><td>Directly attacks memory bandwidth bottleneck</td></tr>
+      <tr><td>2</td><td><strong>Backside Power Delivery + GAA</strong></td><td>Real foundry roadmaps; improves power and density</td></tr>
+      <tr><td>3</td><td><strong>Liquid Cooling / High-Voltage Rack Power</strong></td><td>Required for 100 kW–600 kW racks</td></tr>
+      <tr><td>4</td><td><strong>Co-Packaged Optics / Optical I/O</strong></td><td>Copper cannot scale indefinitely</td></tr>
+      <tr><td>5</td><td><strong>Low Precision + Sparsity/MoE</strong></td><td>Already reducing joules/token</td></tr>
+      <tr><td>6</td><td><strong>Inference-Specialized Chips</strong></td><td>Inference will dominate deployed AI cost</td></tr>
+      <tr><td>7</td><td><strong>Software Efficiency</strong></td><td>Caching, distillation, routing can beat hardware gains</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin:2rem 0 1rem"><span class="badge yellow">Medium Probability / High Impact 2030–2035</span></h3>
+  <table>
+    <thead><tr><th>Technology</th><th>Potential</th><th>Main Blocker</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Wafer-Scale Compute</strong></td><td>Massive on-wafer bandwidth</td><td>Workload fit and economics</td></tr>
+      <tr><td><strong>Analog / Memristor CIM</strong></td><td>10×–100× energy gains</td><td>Precision, variability, ADC/DAC</td></tr>
+      <tr><td><strong>Photonic Compute</strong></td><td>Efficient matrix ops</td><td>Memory, packaging, programmability</td></tr>
+      <tr><td><strong>3D Logic-Memory Integration</strong></td><td>Short wires, high BW</td><td>Heat and yield</td></tr>
+      <tr><td><strong>Neuromorphic Compute</strong></td><td>Orders-of-magnitude efficiency for sparse tasks</td><td>Software and model mismatch</td></tr>
+    </tbody>
+  </table>
+
+  <h3 style="margin:2rem 0 1rem"><span class="badge red">Long-Term / Uncertain</span></h3>
+  <table>
+    <thead><tr><th>Technology</th><th>Potential</th><th>Why Uncertain</th></tr></thead>
+    <tbody>
+      <tr><td><strong>2D Semiconductor FETs</strong></td><td>Post-silicon scaling</td><td>Manufacturing maturity</td></tr>
+      <tr><td><strong>Carbon Nanotube FETs</strong></td><td>Better energy-delay</td><td>Defect and yield control</td></tr>
+      <tr><td><strong>Biological/Organoid Compute</strong></td><td>Extreme learning efficiency</td><td>Ethics, control, scale, reliability</td></tr>
+      <tr><td><strong>Quantum Compute for AI</strong></td><td>Scientific/optimization niches</td><td>Not suited to dense LLM compute</td></tr>
+      <tr><td><strong>Reversible Computing</strong></td><td>Thermodynamic efficiency</td><td>Very immature practical stack</td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-container">
+    <h3>Technology Readiness vs Impact Matrix</h3>
+    <div class="chart-wrapper tall"><canvas id="matrixChart"></canvas></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- 10) SYNTHESIS -->
+<section id="synthesis">
+  <h2 class="section-title">Final <span>Synthesis</span></h2>
+  <p class="section-sub">What must happen for "enough compute for AI to do almost all work."</p>
+
+  <h3 style="margin-bottom:1rem">Required Stack</h3>
+  <div class="flow-box"><span class="highlight">1.</span> Cheap energy at 100 GW–TW global AI scale
+<span class="highlight">2.</span> 100 kW–1 MW liquid-cooled racks
+<span class="highlight">3.</span> HBM/3D memory supply scaled massively
+<span class="highlight">4.</span> Optical I/O to avoid copper power wall
+<span class="highlight">5.</span> Inference-specialized chips for low joules/token
+<span class="highlight">6.</span> In-memory/near-memory compute to reduce data movement
+<span class="highlight">7.</span> Robotics supply chain for physical work
+<span class="highlight">8.</span> Software efficiency so models don't waste tokens/actions
+<span class="highlight">9.</span> Regulation/safety/reliability so automation can be trusted</div>
+
+  <h3 style="margin:2rem 0 1rem">The Key Metric for the Future</h3>
+  <div class="chart-container">
+    <div class="chart-wrapper"><canvas id="metricChart"></canvas></div>
+  </div>
+
+  <div class="flow-box"><span class="highlight">Old metric:</span>    FLOPS
+<span class="highlight2">Current metric:</span> FLOPS/W
+<span class="highlight3">AI metric:</span>      useful tasks / joule
+<span class="highlight">Agent metric:</span>   verified successful outcomes / dollar / watt</div>
+
+  <div class="info-box" style="margin-top:2rem"><strong>Bottom line:</strong> AI will replace or augment large fractions of <strong>digital/cognitive work</strong> before it replaces all physical work. The most important unit will shift from <strong>FLOPS</strong> to <strong>joules per solved task</strong>.</div>
+
+  <div class="card-grid cols-3" style="margin-top:2rem">
+    <div class="card"><h3>🎯 What Is Most Likely</h3><p>Digital/cognitive work transforms first</p></div>
+    <div class="card"><h3>🤖 Physical World Needs</h3><p>Robotics, logistics, materials, batteries, safety validation</p></div>
+    <div class="card"><h3>⚡ Growth Driver</h3><p>Power and interconnect shape where compute is used</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Research Report: Future Compute for AI — June 2026</p>
+  <p style="margin-top:0.5rem">Sources: IRDS 2024, Intel Foundry, TSMC, NVIDIA, Cerebras, Lightmatter, Intel Hala Point, IBM NorthPole, Nature, IEA, Epoch AI</p>
+</footer>
+
+<script>
+document.querySelectorAll('nav .nav-links a').forEach(a=>{
+  a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open'))
+});
+
+const accent='#00d4ff',accent2='#7c3aed',accent3='#10b981',accent4='#f59e0b',accent5='#ef4444';
+const gridColor='rgba(148,163,184,0.1)';
+const defaultOpts={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}},scales:{x:{ticks:{color:'#94a3b8'},grid:{color:gridColor}},y:{ticks:{color:'#94a3b8'},grid:{color:gridColor}}}};
+
+// Timeline Chart
+new Chart(document.getElementById('timelineChart'),{type:'bar',data:{labels:['2018','2020','2022','2024','2026','2028','2030','2035+'],datasets:[
+{label:'Transistor Scaling',data:[90,80,65,50,40,35,30,25],backgroundColor:accent,borderRadius:4},
+{label:'Advanced Packaging',data:[10,20,35,55,70,80,85,85],backgroundColor:accent2,borderRadius:4},
+{label:'Photonics/Optical I/O',data:[0,0,5,15,30,55,75,90],backgroundColor:accent3,borderRadius:4},
+{label:'In-Memory/Neuromorphic',data:[0,0,2,5,10,25,45,65],backgroundColor:accent4,borderRadius:4}
+]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,title:{display:true,text:'Technology Maturity Over Time (%)',color:'#e2e8f0'}}}});
+
+// Foundry Chart
+new Chart(document.getElementById('foundryChart'),{type:'bar',data:{labels:['Intel 18A','TSMC A16','TSMC A14'],datasets:[
+{label:'Performance Improvement (%)',data:[15,10,15],backgroundColor:accent,borderRadius:4},
+{label:'Power Reduction (%)',data:[0,20,30],backgroundColor:accent3,borderRadius:4},
+{label:'Density Gain (%)',data:[30,0,20],backgroundColor:accent2,borderRadius:4}
+]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,title:{display:true,text:'Foundry Node Improvements vs Previous Generation',color:'#e2e8f0'}}}});
+
+// Rack Power Chart
+new Chart(document.getElementById('rackPowerChart'),{type:'bar',data:{labels:['Traditional\nEnterprise','Pre-AI\nHyperscale','DGX H100\nRack','GB200\nNVL72','Rubin Ultra\nNVL576','Future\nRoadmap'],datasets:[{label:'Rack Power (kW)',data:[15,25,40,132,600,1000],backgroundColor:[accent,accent,accent2,accent2,accent4,accent5],borderRadius:6}]},options:{...defaultOpts,indexAxis:'y',plugins:{...defaultOpts.plugins,legend:{display:false},title:{display:true,text:'Rack Power Density Evolution (kW)',color:'#e2e8f0'}}}});
+
+// Performance Chart
+new Chart(document.getElementById('perfChart'),{type:'line',data:{labels:['2024','2025','2026','2027'],datasets:[{label:'EFLOPS FP4',data:[1,2,3.6,15],borderColor:accent,backgroundColor:'rgba(0,212,255,0.1)',fill:true,tension:0.3,pointRadius:6,pointBackgroundColor:accent},{label:'EFLOPS FP8',data:[0.3,0.7,1.2,5],borderColor:accent2,backgroundColor:'rgba(124,58,237,0.1)',fill:true,tension:0.3,pointRadius:6,pointBackgroundColor:accent2}]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,title:{display:true,text:'NVIDIA Rack Performance Trajectory',color:'#e2e8f0'}}}});
+
+// Energy Chart
+new Chart(document.getElementById('energyChart'),{type:'bar',data:{labels:['32-bit MAC\nArithmetic','DRAM Access','Off-Package\nMovement'],datasets:[{label:'Energy (pJ)',data:[3.7,640,1200],backgroundColor:[accent3,accent5,accent4],borderRadius:6}]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,legend:{display:false},title:{display:true,text:'Energy Cost: Arithmetic vs Data Movement (pJ)',color:'#e2e8f0'}},scales:{...defaultOpts.scales,y:{...defaultOpts.scales.y,type:'logarithmic',title:{display:true,text:'Energy (pJ) — Log Scale',color:'#94a3b8'}}}}});
+
+// Inference Energy Breakdown
+new Chart(document.getElementById('inferenceEnergyChart'),{type:'doughnut',data:{labels:['Read Model Weights','KV Cache R/W','Activation Movement','GPU Synchronization','Token Generation'],datasets:[{data:[35,25,20,12,8],backgroundColor:[accent,accent2,accent3,accent4,accent5],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'right',labels:{color:'#94a3b8',padding:15,font:{size:12}}},title:{display:true,text:'LLM Inference Energy Components',color:'#e2e8f0'}}}});
+
+// Bottleneck Chart
+new Chart(document.getElementById('bottleneckChart'),{type:'bar',data:{labels:['Advanced Logic Wafers','HBM Memory','CoWoS Packaging'],datasets:[{label:'AI Chip Supply Share (%)',data:[12,45,43],backgroundColor:[accent3,accent5,accent4],borderRadius:6}]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,legend:{display:false},title:{display:true,text:'AI Chip Supply Bottleneck by Component (2025)',color:'#e2e8f0'}}}});
+
+// HBM Chart
+new Chart(document.getElementById('hbmChart'),{type:'line',data:{labels:['HBM3','HBM3e','HBM4','HBM4e','3D Memory'],datasets:[{label:'Bandwidth (TB/s)',data:[0.8,1.2,2,3,5],borderColor:accent,backgroundColor:'rgba(0,212,255,0.1)',fill:true,tension:0.3,pointRadius:6,pointBackgroundColor:accent,yAxisID:'y'},{label:'Capacity per Stack (GB)',data:[24,36,48,64,128],borderColor:accent2,backgroundColor:'rgba(124,58,237,0.1)',fill:true,tension:0.3,pointRadius:6,pointBackgroundColor:accent2,yAxisID:'y1'}]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,title:{display:true,text:'HBM Technology Roadmap',color:'#e2e8f0'}},scales:{x:{ticks:{color:'#94a3b8'},grid:{color:gridColor}},y:{type:'linear',position:'left',ticks:{color:'#94a3b8'},grid:{color:gridColor},title:{display:true,text:'Bandwidth (TB/s)',color:'#94a3b8'}},y1:{type:'linear',position:'right',ticks:{color:'#94a3b8'},grid:{drawOnChartArea:false},title:{display:true,text:'Capacity (GB)',color:'#94a3b8'}}}}});
+
+// Wafer Scale Chart
+new Chart(document.getElementById('waferChart'),{type:'radar',data:{labels:['On-Chip BW','Core Count','SRAM Capacity','Interconnect Efficiency','Scalability','Programmability'],datasets:[{label:'WSE-3 (Wafer-Scale)',data:[95,95,90,85,60,40],borderColor:accent,backgroundColor:'rgba(0,212,255,0.15)',pointBackgroundColor:accent},{label:'GPU Cluster',data:[50,60,30,45,90,90],borderColor:accent4,backgroundColor:'rgba(245,158,11,0.15)',pointBackgroundColor:accent4}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{grid:{color:gridColor},pointLabels:{color:'#94a3b8',font:{size:11}},ticks:{display:false},suggestedMin:0,suggestedMax:100}},plugins:{legend:{labels:{color:'#94a3b8'},title:{display:true,text:'WSE-3 vs GPU Cluster Comparison',color:'#e2e8f0'}}}}});
+
+// Photonic Chart
+new Chart(document.getElementById('photonicChart'),{type:'bar',data:{labels:['Traditional GPU','Photonic Demo\n(Lightmatter)','Theoretical\nPhotonic Limit'],datasets:[{label:'TOPS/W',data:[0.5,0.8,10],backgroundColor:[accent,accent3,accent2],borderRadius:6}]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,legend:{display:false},title:{display:true,text:'Photonic Compute Efficiency (TOPS/W)',color:'#e2e8f0'}}}});
+
+// Analog CIM Chart
+new Chart(document.getElementById('analogChart'),{type:'bar',data:{labels:['Memristor BNN\n(Measured)','Memristor BNN\n(Projected 28nm)','Mixed CIM\nResNet-20','Mixed CIM\nMobileNet-v2'],datasets:[{label:'TOPS/W',data:[2.9,397,40.91,28.63],backgroundColor:[accent,accent3,accent2,accent4],borderRadius:6}]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,legend:{display:false},title:{display:true,text:'In-Memory Compute Efficiency (TOPS/W)',color:'#e2e8f0'}}}});
+
+// Neuromorphic Chart
+new Chart(document.getElementById('neuroChart'),{type:'bar',data:{labels:['GPU (Dense Tensor)','Intel Hala Point\n(Sparse/Event)','IBM NorthPole\n(Brain-Inspired)','Human Brain\n(Theoretical)'],datasets:[{label:'Efficiency (TOPS/W)',data:[0.5,7.7,12.5,500],backgroundColor:[accent,accent2,accent3,accent4],borderRadius:6}]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,legend:{display:false},title:{display:true,text:'Compute Efficiency Comparison (TOPS/W)',color:'#e2e8f0'}},scales:{...defaultOpts.scales,y:{...defaultOpts.scales.y,type:'logarithmic',title:{display:true,text:'TOPS/W — Log Scale',color:'#94a3b8'}}}}});
+
+// Material Chart
+new Chart(document.getElementById('materialChart'),{type:'radar',data:{labels:['Channel Mobility','Gate Control','Scalability','Manufacturing\nMaturity','Integration\nDensity','Cost\nEffectiveness'],datasets:[{label:'Silicon (Current)',data:[70,75,60,95,80,90],borderColor:accent,backgroundColor:'rgba(0,212,255,0.15)',pointBackgroundColor:accent},{label:'2D Materials\n(MoS₂)',data:[85,90,80,20,40,30],borderColor:accent3,backgroundColor:'rgba(16,185,129,0.15)',pointBackgroundColor:accent3},{label:'Carbon Nanotubes',data:[90,85,85,15,35,25],borderColor:accent4,backgroundColor:'rgba(245,158,11,0.15)',pointBackgroundColor:accent4}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{grid:{color:gridColor},pointLabels:{color:'#94a3b8',font:{size:11}},ticks:{display:false},suggestedMin:0,suggestedMax:100}},plugins:{legend:{labels:{color:'#94a3b8'},title:{display:true,text:'Material Properties Comparison',color:'#e2e8f0'}}}}});
+
+// Quantum Chart
+new Chart(document.getElementById('quantumChart'),{type:'polarArea',data:{labels:['Quantum Chemistry','Materials Simulation','Optimization','LLM Training','LLM Inference','Dense Matrix Ops'],datasets:[{data:[90,85,70,5,5,10],backgroundColor:['rgba(0,212,255,0.6)','rgba(124,58,237,0.6)','rgba(16,185,129,0.6)','rgba(239,68,68,0.6)','rgba(239,68,68,0.6)','rgba(239,68,68,0.6)'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{grid:{color:gridColor},ticks:{display:false}}},plugins:{legend:{position:'right',labels:{color:'#94a3b8',padding:12,font:{size:11}}},title:{display:true,text:'Quantum Computing: Use Case Fit for AI',color:'#e2e8f0'}}}});
+
+// Solution Chart
+new Chart(document.getElementById('solutionChart'),{type:'radar',data:{labels:['Reduce Math\nEnergy','Reduce Memory\nEnergy','Reduce Interconnect\nEnergy','Reduce Cooling\nOverhead','Reduce Wasted\nComputation','Increase Clean\nEnergy'],datasets:[{label:'Current Impact',data:[40,35,30,25,45,20],borderColor:accent,backgroundColor:'rgba(0,212,255,0.15)',pointBackgroundColor:accent},{label:'2030 Potential',data:[55,60,65,50,60,55],borderColor:accent3,backgroundColor:'rgba(16,185,129,0.15)',pointBackgroundColor:accent3},{label:'2035+ Potential',data:[70,80,85,70,75,80],borderColor:accent2,backgroundColor:'rgba(124,58,237,0.15)',pointBackgroundColor:accent2}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{grid:{color:gridColor},pointLabels:{color:'#94a3b8',font:{size:11}},ticks:{display:false},suggestedMin:0,suggestedMax:100}},plugins:{legend:{labels:{color:'#94a3b8'}},title:{display:true,text:'Power Solution Impact by Strategy',color:'#e2e8f0'}}}});
+
+// Estimate Chart
+new Chart(document.getElementById('estimateChart'),{type:'bar',data:{labels:['Low Estimate\n(10¹³ ops/s)','Mid Estimate\n(10¹⁵ ops/s)','High Estimate\n(10¹⁷ ops/s)'],datasets:[{label:'Racks Needed',data:[2400,240000,24000000],backgroundColor:accent,borderRadius:4,yAxisID:'y'},{label:'IT Power (GW)',data:[1.4,144,14400],backgroundColor:accent5,borderRadius:4,yAxisID:'y1'}]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,title:{display:true,text:'Brain-Equivalent Workforce: Compute & Power Needs',color:'#e2e8f0'}},scales:{x:{ticks:{color:'#94a3b8'},grid:{color:gridColor}},y:{type:'logarithmic',position:'left',ticks:{color:'#94a3b8'},grid:{color:gridColor},title:{display:true,text:'Racks (log)',color:'#94a3b8'}},y1:{type:'logarithmic',position:'right',ticks:{color:'#94a3b8'},grid:{drawOnChartArea:false},title:{display:true,text:'Power GW (log)',color:'#94a3b8'}}}}});
+
+// Matrix Chart (Bubble)
+new Chart(document.getElementById('matrixChart'),{type:'bubble',data:{datasets:[
+{label:'HBM4/Adv Packaging',data:[{x:90,y:95,r:18}],backgroundColor:'rgba(0,212,255,0.6)'},
+{label:'Backside Power+GAA',data:[{x:85,y:90,r:16}],backgroundColor:'rgba(124,58,237,0.6)'},
+{label:'Liquid Cooling',data:[{x:88,y:85,r:14}],backgroundColor:'rgba(16,185,129,0.6)'},
+{label:'Co-Packaged Optics',data:[{x:65,y:88,r:15}],backgroundColor:'rgba(245,158,11,0.6)'},
+{label:'Inference Chips',data:[{x:80,y:80,r:13}],backgroundColor:'rgba(239,68,68,0.6)'},
+{label:'Wafer-Scale',data:[{x:45,y:75,r:12}],backgroundColor:'rgba(0,212,255,0.4)'},
+{label:'Analog CIM',data:[{x:35,y:82,r:14}],backgroundColor:'rgba(124,58,237,0.4)'},
+{label:'Photonic Compute',data:[{x:30,y:78,r:13}],backgroundColor:'rgba(16,185,129,0.4)'},
+{label:'Neuromorphic',data:[{x:40,y:70,r:11}],backgroundColor:'rgba(245,158,11,0.4)'},
+{label:'2D Materials',data:[{x:15,y:85,r:10}],backgroundColor:'rgba(239,68,68,0.3)'},
+{label:'CNT FETs',data:[{x:12,y:80,r:9}],backgroundColor:'rgba(0,212,255,0.3)'},
+{label:'Biological',data:[{x:8,y:75,r:8}],backgroundColor:'rgba(124,58,237,0.3)'},
+{label:'Quantum for AI',data:[{x:20,y:40,r:10}],backgroundColor:'rgba(16,185,129,0.3)'}
+]},options:{responsive:true,maintainAspectRatio:false,scales:{x:{title:{display:true,text:'Technology Readiness Level →',color:'#94a3b8'},ticks:{color:'#94a3b8'},grid:{color:gridColor},min:0,max:100},y:{title:{display:true,text:'Potential Impact →',color:'#94a3b8'},ticks:{color:'#94a3b8'},grid:{color:gridColor},min:0,max:100}},plugins:{legend:{position:'right',labels:{color:'#94a3b8',font:{size:10},padding:10}},title:{display:true,text:'Technology Bubbles: Readiness vs Impact (size = investment)',color:'#e2e8f0'}}}});
+
+// Metric Evolution Chart
+new Chart(document.getElementById('metricChart'),{type:'line',data:{labels:['1990s','2000s','2010s','2020s','2026','2030+'],datasets:[{label:'FLOPS',data:[1,10,100,1000,5000,50000],borderColor:accent,tension:0.3,pointRadius:5,pointBackgroundColor:accent},{label:'FLOPS/W',data:[0.1,1,10,100,500,5000],borderColor:accent2,tension:0.3,pointRadius:5,pointBackgroundColor:accent2},{label:'Tasks/Joule (normalized)',data:[0.01,0.1,1,10,100,1000],borderColor:accent3,tension:0.3,pointRadius:5,pointBackgroundColor:accent3}]},options:{...defaultOpts,plugins:{...defaultOpts.plugins,title:{display:true,text:'The Shifting Metric: From FLOPS to Useful Outcomes',color:'#e2e8f0'}},scales:{...defaultOpts.scales,y:{...defaultOpts.scales.y,type:'logarithmic',title:{display:true,text:'Relative Improvement (log)',color:'#94a3b8'}}}}});
+</script>
+
+</body>
+</html>
